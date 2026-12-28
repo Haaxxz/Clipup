@@ -63,3 +63,7 @@ CI (`.github/workflows/android.yml`) builds `app-debug.apk` and uploads
 it as the `ClipUp-debug-apk` artifact. Debug signing: a CI build may
 not install over a differently-signed copy — export nothing (the board
 is local), uninstall first if Android refuses.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
