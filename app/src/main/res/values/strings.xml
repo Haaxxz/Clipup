@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClipUp</string>
+    <string name="accessibility_label">ClipUp capture and paste popup</string>
+    <string name="accessibility_description">Stores what you copy into a persistent local board, and pops the board up when you long-press a text field or tap Paste, so you can pick an older copy. Everything stays on this device; the app has no internet permission.</string>
+    <string name="tile_label">ClipUp</string>
+</resources>
