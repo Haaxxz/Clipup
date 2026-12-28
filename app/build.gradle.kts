@@ -4,6 +4,16 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val stableKeystoreFile = System.getenv("KEYSTORE_FILE")?.trim().orEmpty()
+val stableKeystorePassword = System.getenv("KEYSTORE_PASSWORD")?.trim().orEmpty()
+val stableKeyAlias = System.getenv("KEY_ALIAS")?.trim().orEmpty()
+val stableKeyPassword = System.getenv("KEY_PASSWORD")?.trim().orEmpty()
+val hasStableSigning = stableKeystoreFile.isNotBlank() &&
+    stableKeystorePassword.isNotBlank() &&
+    stableKeyAlias.isNotBlank() &&
+    stableKeyPassword.isNotBlank() &&
+    file(stableKeystoreFile).exists()
+
 android {
     namespace = "app.clipboard.board"
     compileSdk = 35
@@ -14,6 +24,31 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+    }
+
+
+    signingConfigs {
+        create("stable") {
+            if (hasStableSigning) {
+                storeFile = file(stableKeystoreFile)
+                storePassword = stableKeystorePassword
+                keyAlias = stableKeyAlias
+                keyPassword = stableKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (hasStableSigning) {
+                signingConfig = signingConfigs.getByName("stable")
+            }
+        }
+        release {
+            if (hasStableSigning) {
+                signingConfig = signingConfigs.getByName("stable")
+            }
+        }
     }
 
     buildFeatures {
